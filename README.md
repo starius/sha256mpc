@@ -16,7 +16,7 @@ Goals:
 
 ## Status
 
-This repository currently contains planning scaffolding, build tooling, and design notes.
+This repository currently contains planning scaffolding, build tooling, and API skeletons.
 Implementation work will follow after the flake-based toolchain and API skeletons are in place.
 
 ## Repository layout
@@ -24,8 +24,49 @@ Implementation work will follow after the flake-based toolchain and API skeleton
 - `README.md`: This document.
 - `AGENTS.md`: Running engineering log.
 - `flake.nix`: Nix flake describing the toolchain (Clang, CMake, libOTe, MP-SPDZ).
-- `docs/`: Design notes (to be added).
-- `src/`: Implementation (to be added).
+- `docs/`: Design notes.
+- `include/`: Public C++ headers for the sha256mpc API.
+- `src/`: Library implementation (currently placeholder logic).
+- `examples/`: Small CLI demos.
+- `tests/`: Minimal test programs wired into `ctest`.
+
+## Development environment
+
+### Using Nix flake
+
+```bash
+nix develop
+cmake -S . -B build
+cmake --build build
+ctest --test-dir build
+```
+
+### Plain shell
+
+Install Clang (or GCC), CMake, Ninja/Make. Then:
+
+```bash
+cmake -S . -B build
+cmake --build build
+ctest --test-dir build
+```
+
+To run the example binary:
+
+```bash
+./build/sha256mpc_setup_demo
+```
+
+### Nix build output
+
+`nix build` produces a `result` directory with the static library and headers installed.
+
+## Makefile helpers
+
+- `make build` – configure + build into `./build`
+- `make test` – run `ctest --test-dir build`
+- `make nix-build` – invoke `nix build`
+- `make clean` – remove `./build`
 
 ## Planned architecture
 
@@ -52,16 +93,6 @@ Implementation work will follow after the flake-based toolchain and API skeleton
 - [MP-SPDZ](https://github.com/data61/MP-SPDZ) checked out locally (path configurable via `SHA256MPC_MP_SPDZ` env var).
 - [libOTe](https://github.com/osu-crypto/libOTe) for OT/PCG primitives (path configurable via `SHA256MPC_LIBOTE`).
 - Nix (optional but recommended) to leverage `flake.nix`.
-
-## Build (planned)
-
-```bash
-nix develop
-cmake -S . -B build
-cmake --build build
-```
-
-The CMake files will eventually download or reference MP-SPDZ/libOTe as external projects.
 
 ## License
 
